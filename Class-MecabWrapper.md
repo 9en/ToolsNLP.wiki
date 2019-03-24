@@ -1,0 +1,86 @@
+# MecabWrapper()
+Mecabのインスタンスを生成する
+## parameter
+* dicttype
+    * 参照する辞書のタイプを指定
+    * ipadic(defalt) or neologd
+* userdict
+    * ユーザ辞書ファイルのファイル名を指定
+    * サンプルユーザ辞書ファイル
+        * `オオカミくんには騙されない,0,0,0,名詞,固有名詞,一般,*,*,*,オオカミくんには騙されない,オオカミクンニハダマサレナイ,オオカミクンニハダマサレナイ`
+    * ※最終行に改行があるとエラーになるので注意
+* stopword
+    * ストップワードのファイル名を指定
+    * 1行1単語で改行してファイルを作成する
+
+
+## サンプル
+```
+>>> import ToolsNLP
+>>> text = '稲垣吾郎さん、草彅剛さん、香取慎吾さんの3人によるレギュラー番組 『7.2 新しい別の窓』や『オオカミくんには騙されない』'
+>>>
+>>> m = ToolsNLP.MecabWrapper()
+>>> m.tokenize(sentence=text)
+'稲垣 吾郎 さん 、 草 彅剛 さん 、 香取 慎吾 さん の 3 人 による レギュラー 番組 『 7 . 2 新しい 別 の 窓 』 や 『 オオカミ くん に は 騙す れる ない 』'
+>>>
+>>> m = ToolsNLP.MecabWrapper(dicttype='neologd')
+>>> m.tokenize(sentence=text)
+'稲垣吾郎 さん 、 草彅剛 さん 、 香取慎吾 さん の 3人 による レギュラー番組 『 7 . 2 新しい別の窓 』 や 『 オオカミ くん に は 騙す れる ない 』'
+>>>
+>>> m = ToolsNLP.MecabWrapper(dicttype='neologd', userdict='userdict.csv')
+>>> m.tokenize(sentence=text)
+'稲垣吾郎 さん 、 草彅剛 さん 、 香取慎吾 さん の 3人 による レギュラー番組 『 7 . 2 新しい別の窓 』 や 『 オオカミくんには騙されない 』'
+>>>
+>>> m = ToolsNLP.MecabWrapper(dicttype='neologd', userdict='userdict.csv', stopword='stopword.txt')
+>>> m.tokenize(sentence=text)
+'稲垣吾郎 、 草彅剛 、 香取慎吾 の による レギュラー番組 『 7 . 2 新しい別の窓 』 や 『 オオカミくんには騙されない 』'
+```
+# tokenizer()
+テキストをtermに分割する
+## parameter
+* sentence
+    * 入力テキスト
+* pos_filter
+    * 品詞フィルタ（3階層まで指定する）
+    * 複数ある場合は配列で追加する
+    * サンプル
+        * `[['名詞', '一般', '*']]`
+        * `[['名詞', '一般', '*'], ['名詞', '固有名詞', '一般']]`
+    * 参考URL：http://www.unixuser.org/~euske/doc/postag/
+        * ※IPA品詞体系
+* is_normalized
+    * 入力テキストを正規化するかどうか
+    * neologd推奨の方法にて正規化：https://github.com/neologd/mecab-ipadic-neologd/wiki/Regexp.ja
+    * デフォルトがTrue（正規化する）
+* is_org
+    * 形態素解析後、標準系（原形）に変換するかどうか
+    * 名詞でもカタカナ英語を英語に変換してくれたりするので名詞だけでもTrueにするのを推奨
+    * デフォルトがTrue（標準系に変換する）
+* is_pos
+    * 出力結果に品詞体系を追加するかどうか
+    * デフォルトがFalse（品詞体系を追加しない）
+* is_list
+    * 出力結果を配列にするか文字列にするかどうか
+    * デフォルトがFalse（文字列出力）
+
+
+## サンプル
+```
+>>> import ToolsNLP
+>>> text = '稲垣吾郎さん、草彅剛さん、香取慎吾さんの3人によるレギュラー番組 『7.2 新しい別の窓』や『オオカミくんには騙されない』'
+>>> m = ToolsNLP.MecabWrapper(dicttype='neologd', userdict='userdict.csv', stopword='stopword.txt')
+>>> m.tokenize(sentence=text)
+'稲垣吾郎 、 草彅剛 、 香取慎吾 の による レギュラー番組 『 7 . 2 新しい別の窓 』 や 『 オオカミくんには騙されない 』'
+>>>
+>>> m.tokenize(sentence=text, pos_filter=[['名詞', '固有名詞', '一般']])
+'草彅剛 レギュラー番組 新しい別の窓 オオカミくんには騙されない'
+>>>
+>>> m.tokenize(sentence=text, pos_filter=[['名詞', '固有名詞', '一般']], is_pos=True)
+'草彅剛:名詞-固有名詞-一般 レギュラー番組:名詞-固有名詞-一般 新しい別の窓:名詞-固有名詞-一般 オオカミくんには騙されない:名詞-固有名詞-一般'
+>>>
+>>> m.tokenize(sentence=text, pos_filter=[['名詞', '固有名詞', '一般']], is_list=True)
+['草彅剛', 'レギュラー番組', '新しい別の窓', 'オオカミくんには騙されない']
+>>>
+>>> m.tokenize(sentence=text, pos_filter=[['名詞', '固有名詞', '一般'], ['名詞', '固有名詞', '人名']])
+'稲垣吾郎 草彅剛 香取慎吾 3人 レギュラー番組 新しい別の窓'
+```
