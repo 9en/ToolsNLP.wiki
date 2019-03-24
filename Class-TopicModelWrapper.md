@@ -133,8 +133,7 @@ DONE
 >>> t.get_topic2doccnt_plot()
 ```
 
-![get_topic2doccnt_plot](https://ghe.ca-tools.org/storage/user/2201/files/c9618080-08f9-11e9-967e-46dd32813def)
-
+![c9618080-08f9-11e9-967e-46dd32813def](https://user-images.githubusercontent.com/23630426/54873575-2d71e300-4e1c-11e9-90d5-d9407bdc2041.png)
 
 
 # get_topic2term_plot()
@@ -165,16 +164,16 @@ DONE
 >>> t.get_topic2term_plot()
 ```
 
-![get_topic2term_plot1](https://ghe.ca-tools.org/storage/user/2201/files/e4cc8b80-08f9-11e9-80e4-2d21d9244704)
+![1ba2a180-08fa-11e9-8f21-d3bc7448e319](https://user-images.githubusercontent.com/23630426/54873577-319e0080-4e1c-11e9-93be-5579de1abcaf.png)
 
-![get_topic2term_plot2](https://ghe.ca-tools.org/storage/user/2201/files/e72ee580-08f9-11e9-875d-4b2d3b9cf176)
+![16dded80-08fa-11e9-8fd3-683f4c109e95](https://user-images.githubusercontent.com/23630426/54873580-3793e180-4e1c-11e9-8232-261f5df73888.png)
 
-![get_topic2term_plot3](https://ghe.ca-tools.org/storage/user/2201/files/ea29d600-08f9-11e9-845a-6beb7a3af498)
+![19404780-08fa-11e9-82f9-cef909564d2d](https://user-images.githubusercontent.com/23630426/54873581-3a8ed200-4e1c-11e9-837c-3fd0d76e2414.png)
 
-![get_topic2term_plot4](https://ghe.ca-tools.org/storage/user/2201/files/16dded80-08fa-11e9-8fd3-683f4c109e95)
+![e4cc8b80-08f9-11e9-80e4-2d21d9244704](https://user-images.githubusercontent.com/23630426/54873582-3ebaef80-4e1c-11e9-8f44-fbb3a62f36e7.png)
 
-![get_topic2term_plot5](https://ghe.ca-tools.org/storage/user/2201/files/19404780-08fa-11e9-82f9-cef909564d2d)
+![e72ee580-08f9-11e9-875d-4b2d3b9cf176](https://user-images.githubusercontent.com/23630426/54873584-42e70d00-4e1c-11e9-8580-d3e63516db5d.png)
 
-![get_topic2term_plot6](https://ghe.ca-tools.org/storage/user/2201/files/1ba2a180-08fa-11e9-8f21-d3bc7448e319)
+![ea29d600-08f9-11e9-845a-6beb7a3af498](https://user-images.githubusercontent.com/23630426/54873585-467a9400-4e1c-11e9-9a91-75544cc57c48.png)
 
-![get_topic2term_plot7](https://ghe.ca-tools.org/storage/user/2201/files/1e04fb80-08fa-11e9-8138-798fbe51e5f9)
+![1e04fb80-08fa-11e9-8138-798fbe51e5f9](https://user-images.githubusercontent.com/23630426/54873586-4aa6b180-4e1c-11e9-911d-38d05c3c5800.png)
