@@ -100,8 +100,12 @@ Mecabのインスタンスを生成する
 ```
 
 # tokenize_sentiment()
-ポジネガ分析をする
-[東北大学 乾・岡崎研究室の日本語評価極性辞書を利用する](http://www.cl.ecei.tohoku.ac.jp/index.php?Open%20Resources%2FJapanese%20Sentiment%20Polarity%20Dictionary)
+* ポジネガ分析をする
+* [東北大学 乾・岡崎研究室の日本語評価極性辞書を利用する](http://www.cl.ecei.tohoku.ac.jp/index.php?Open%20Resources%2FJapanese%20Sentiment%20Polarity%20Dictionary)
+* ルールベースの適用
+    * 「ない」、「ぬ」、「ず」はスコアを逆転させる
+* スコアの計算
+    * 文章に区切り、ポジ（1）ネガ(-1)ニュートラル（0）の合計数を文章内の辞書出現単語数で割った値
 
 ## parameter
 * text
