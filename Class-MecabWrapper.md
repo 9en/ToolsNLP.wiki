@@ -49,7 +49,8 @@ Mecabのインスタンスを生成する
 '稲垣吾郎 、 草彅剛 、 香取慎吾 の による レギュラー番組 『 7 . 2 新しい別の窓 』 や 『 オオカミくんには騙されない 』'
 ```
 # tokenizer()
-テキストをtermに分割する
+形態素解析をする
+
 ## parameter
 * sentence
     * 入力テキスト
@@ -96,4 +97,27 @@ Mecabのインスタンスを生成する
 >>>
 >>> m.tokenize(sentence=text, pos_filter=[['名詞', '固有名詞', '一般'], ['名詞', '固有名詞', '人名']])
 '稲垣吾郎 草彅剛 香取慎吾 3人 レギュラー番組 新しい別の窓'
+```
+
+# tokenize_sentiment()
+ポジネガ分析をする
+
+## parameter
+* text
+    * 入力テキスト
+* is_term
+    * ポジネガ単語別の評価値を表示するかどうか
+    * デフォルトがFalse（ポジネガ単語を表示しないで集計結果のみ）
+
+## サンプル
+```
+>>> import ToolsNLP
+>>> text = 'この2人のやりとりはやっぱり面白い！観てて飽きない！'
+>>> m = ToolsNLP.MecabWrapper(dicttype='neologd')
+>>> m.tokenize_sentiment(text=text)
+[1.0, 1.0]
+>>>
+>>> m.tokenize_sentiment(text=text, is_term=True)
+[{'score': 1.0, 'cnt': 1, 'polarities': [['面白い', 1]]}, {'score': 1.0, 'cnt': 1, 'polarities': [['飽きる-ない', 1]]}]
+>>>
 ```
