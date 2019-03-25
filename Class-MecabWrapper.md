@@ -101,7 +101,7 @@ Mecabのインスタンスを生成する
 
 # tokenize_sentiment()
 ポジネガ分析をする
-![東北大学 乾・岡崎研究室の日本語評価極性辞書を利用する](http://www.cl.ecei.tohoku.ac.jp/index.php?Open%20Resources%2FJapanese%20Sentiment%20Polarity%20Dictionary)
+[東北大学 乾・岡崎研究室の日本語評価極性辞書を利用する](http://www.cl.ecei.tohoku.ac.jp/index.php?Open%20Resources%2FJapanese%20Sentiment%20Polarity%20Dictionary)
 
 ## parameter
 * text
