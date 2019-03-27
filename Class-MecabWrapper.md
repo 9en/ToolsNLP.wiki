@@ -42,11 +42,11 @@ Mecabのインスタンスを生成する
 >>> m.tokenize(sentence=text)
 '稲垣吾郎 さん 、 草彅剛 さん 、 香取慎吾 さん の 3人 による レギュラー番組 『 7 . 2 新しい別の窓 』 や 『 オオカミ くん に は 騙す れる ない 』'
 >>>
->>> m = ToolsNLP.MecabWrapper(dicttype='neologd', userdict='userdict.dict')
+>>> m = ToolsNLP.MecabWrapper(dicttype='neologd', userdict='userdict.csv')
 >>> m.tokenize(sentence=text)
 '稲垣吾郎 さん 、 草彅剛 さん 、 香取慎吾 さん の 3人 による レギュラー番組 『 7 . 2 新しい別の窓 』 や 『 オオカミくんには騙されない 』'
 >>>
->>> m = ToolsNLP.MecabWrapper(dicttype='neologd', userdict='userdict.dict', stopword='stopword.txt')
+>>> m = ToolsNLP.MecabWrapper(dicttype='neologd', userdict='userdict.csv', stopword='stopword.txt')
 >>> m.tokenize(sentence=text)
 '稲垣吾郎 、 草彅剛 、 香取慎吾 の による レギュラー番組 『 7 . 2 新しい別の窓 』 や 『 オオカミくんには騙されない 』'
 ```
